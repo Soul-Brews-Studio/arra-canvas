@@ -1,0 +1,72 @@
+{
+  "[]": {
+    "code": 0,
+    "stdout": "cube\tthree\tCube\t/canvas?plugin=cube\ngalaxy\tthree\tGalaxy\t/canvas?plugin=galaxy\ntorus\tthree\tTorus\t/canvas?plugin=torus\ngraph3d\tthree\tGraph 3D\t/canvas?plugin=graph3d\nsolar\tthree\tSolar\t/canvas?plugin=solar\nwave\tthree\tWave\t/canvas?plugin=wave\nmap3d\tthree\tMap 3D\t/canvas?plugin=map3d\nmap\treact\tKnowledge Map\t/map?plugin=map\nplanets\treact\tPlanets\t/planets?plugin=planets",
+    "stderr": ""
+  },
+  "[\"--json\"]": {
+    "code": 0,
+    "stdout": "{\n  \"plugins\": [\n    {\n      \"id\": \"cube\",\n      \"label\": \"Cube\",\n      \"description\": \"Rotating geometry scene.\",\n      \"kind\": \"three\",\n      \"mount\": \"cubeScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"cube\"\n      }\n    },\n    {\n      \"id\": \"galaxy\",\n      \"label\": \"Galaxy\",\n      \"description\": \"Particle galaxy scene.\",\n      \"kind\": \"three\",\n      \"mount\": \"galaxyScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"galaxy\"\n      }\n    },\n    {\n      \"id\": \"torus\",\n      \"label\": \"Torus\",\n      \"description\": \"Torus knot scene.\",\n      \"kind\": \"three\",\n      \"mount\": \"torusScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"torus\"\n      }\n    },\n    {\n      \"id\": \"graph3d\",\n      \"label\": \"Graph 3D\",\n      \"description\": \"Three-dimensional graph scene.\",\n      \"kind\": \"three\",\n      \"mount\": \"graph3dScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"graph3d\"\n      }\n    },\n    {\n      \"id\": \"solar\",\n      \"label\": \"Solar\",\n      \"description\": \"Solar orbit scene.\",\n      \"kind\": \"three\",\n      \"mount\": \"solarScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"solar\"\n      }\n    },\n    {\n      \"id\": \"wave\",\n      \"label\": \"Wave\",\n      \"description\": \"Wave field scene.\",\n      \"kind\": \"three\",\n      \"mount\": \"waveScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"wave\"\n      }\n    },\n    {\n      \"id\": \"map3d\",\n      \"label\": \"Map 3D\",\n      \"description\": \"Legacy 3D knowledge map scene backed by /api/map3d.\",\n      \"kind\": \"three\",\n      \"mount\": \"map3dScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"map3d\"\n      },\n      \"apiPath\": \"/api/map3d\"\n    },\n    {\n      \"id\": \"map\",\n      \"label\": \"Knowledge Map\",\n      \"description\": \"React knowledge-map canvas backed by /api/map3d.\",\n      \"kind\": \"react\",\n      \"renderer\": \"KnowledgeMapCanvas\",\n      \"path\": \"/map\",\n      \"query\": {\n        \"plugin\": \"map\"\n      },\n      \"apiPath\": \"/api/map3d\"\n    },\n    {\n      \"id\": \"planets\",\n      \"label\": \"Planets\",\n      \"description\": \"React orbital canvas view.\",\n      \"kind\": \"react\",\n      \"renderer\": \"PlanetsCanvas\",\n      \"path\": \"/planets\",\n      \"query\": {\n        \"plugin\": \"planets\"\n      },\n      \"apiPath\": \"/api/map3d\"\n    }\n  ],\n  \"count\": 9\n}",
+    "stderr": ""
+  },
+  "[\"--kind\",\"three\"]": {
+    "code": 0,
+    "stdout": "cube\tthree\tCube\t/canvas?plugin=cube\ngalaxy\tthree\tGalaxy\t/canvas?plugin=galaxy\ntorus\tthree\tTorus\t/canvas?plugin=torus\ngraph3d\tthree\tGraph 3D\t/canvas?plugin=graph3d\nsolar\tthree\tSolar\t/canvas?plugin=solar\nwave\tthree\tWave\t/canvas?plugin=wave\nmap3d\tthree\tMap 3D\t/canvas?plugin=map3d",
+    "stderr": ""
+  },
+  "[\"--kind=react\"]": {
+    "code": 0,
+    "stdout": "map\treact\tKnowledge Map\t/map?plugin=map\nplanets\treact\tPlanets\t/planets?plugin=planets",
+    "stderr": ""
+  },
+  "[\"--json\",\"--kind=three\"]": {
+    "code": 0,
+    "stdout": "{\n  \"plugins\": [\n    {\n      \"id\": \"cube\",\n      \"label\": \"Cube\",\n      \"description\": \"Rotating geometry scene.\",\n      \"kind\": \"three\",\n      \"mount\": \"cubeScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"cube\"\n      }\n    },\n    {\n      \"id\": \"galaxy\",\n      \"label\": \"Galaxy\",\n      \"description\": \"Particle galaxy scene.\",\n      \"kind\": \"three\",\n      \"mount\": \"galaxyScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"galaxy\"\n      }\n    },\n    {\n      \"id\": \"torus\",\n      \"label\": \"Torus\",\n      \"description\": \"Torus knot scene.\",\n      \"kind\": \"three\",\n      \"mount\": \"torusScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"torus\"\n      }\n    },\n    {\n      \"id\": \"graph3d\",\n      \"label\": \"Graph 3D\",\n      \"description\": \"Three-dimensional graph scene.\",\n      \"kind\": \"three\",\n      \"mount\": \"graph3dScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"graph3d\"\n      }\n    },\n    {\n      \"id\": \"solar\",\n      \"label\": \"Solar\",\n      \"description\": \"Solar orbit scene.\",\n      \"kind\": \"three\",\n      \"mount\": \"solarScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"solar\"\n      }\n    },\n    {\n      \"id\": \"wave\",\n      \"label\": \"Wave\",\n      \"description\": \"Wave field scene.\",\n      \"kind\": \"three\",\n      \"mount\": \"waveScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"wave\"\n      }\n    },\n    {\n      \"id\": \"map3d\",\n      \"label\": \"Map 3D\",\n      \"description\": \"Legacy 3D knowledge map scene backed by /api/map3d.\",\n      \"kind\": \"three\",\n      \"mount\": \"map3dScene\",\n      \"path\": \"/canvas\",\n      \"query\": {\n        \"plugin\": \"map3d\"\n      },\n      \"apiPath\": \"/api/map3d\"\n    }\n  ],\n  \"count\": 7\n}",
+    "stderr": ""
+  },
+  "[\"--id\",\"wave\"]": {
+    "code": 0,
+    "stdout": "wave\tthree\tWave\t/canvas?plugin=wave",
+    "stderr": ""
+  },
+  "[\"--id=planets\",\"--json\"]": {
+    "code": 0,
+    "stdout": "{\n  \"plugins\": [\n    {\n      \"id\": \"planets\",\n      \"label\": \"Planets\",\n      \"description\": \"React orbital canvas view.\",\n      \"kind\": \"react\",\n      \"renderer\": \"PlanetsCanvas\",\n      \"path\": \"/planets\",\n      \"query\": {\n        \"plugin\": \"planets\"\n      },\n      \"apiPath\": \"/api/map3d\"\n    }\n  ],\n  \"count\": 1\n}",
+    "stderr": ""
+  },
+  "[\"--id\",\"missing\"]": {
+    "code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "[\"--id=missing\",\"--json\"]": {
+    "code": 1,
+    "stdout": "{\n  \"plugins\": [],\n  \"count\": 0\n}",
+    "stderr": ""
+  },
+  "[\"--kind\",\"bad\"]": {
+    "code": 1,
+    "stdout": "",
+    "stderr": "--kind must be one of: three, react"
+  },
+  "[\"--bogus\"]": {
+    "code": 1,
+    "stdout": "",
+    "stderr": "unknown canvas-plugins option: --bogus"
+  },
+  "[\"--id\"]": {
+    "code": 1,
+    "stdout": "",
+    "stderr": "--id requires a value"
+  },
+  "[\"--kind\"]": {
+    "code": 1,
+    "stdout": "",
+    "stderr": "--kind requires a value"
+  },
+  "[\"--id=\"]": {
+    "code": 1,
+    "stdout": "",
+    "stderr": "--id requires a value"
+  }
+}

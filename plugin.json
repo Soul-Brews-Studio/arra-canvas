@@ -1,0 +1,28 @@
+{
+  "name": "canvas",
+  "version": "0.1.0",
+  "description": "Memory > Canvas: five procedural Three.js scenes (cube, galaxy, solar, torus, wave) on one page, and the canvas registry API that lists them.",
+  "entry": "./index.ts",
+  "tier": "standard",
+  "pages": [
+    { "path": "/canvas", "mjs": "canvas.mjs" },
+    { "path": "/canvas?plugin=cube", "mjs": "cube.mjs" },
+    { "path": "/canvas?plugin=galaxy", "mjs": "galaxy.mjs" },
+    { "path": "/canvas?plugin=solar", "mjs": "solar.mjs" },
+    { "path": "/canvas?plugin=torus", "mjs": "torus.mjs" },
+    { "path": "/canvas?plugin=wave", "mjs": "wave.mjs" }
+  ],
+  "ui": ["cv-core.mjs", "cv-css.mjs"],
+  "menu": [{ "section": "memory", "label": "Canvas", "path": "/canvas", "order": 50 }],
+  "cliSubcommands": [
+    { "command": "canvas-plugins", "help": "List the canvas plugins: [--json] [--kind three|react] [--id <id>]", "handler": "canvasPlugins" }
+  ],
+  "apiRoutes": [
+    { "path": "/api/canvas/plugins", "methods": ["GET"], "handler": "list" },
+    { "path": "/api/canvas/plugins/:id", "methods": ["GET"], "handler": "get" },
+    { "path": "/api/canvas/registry", "methods": ["GET"], "handler": "registry" },
+    { "path": "/api/canvas/metadata", "methods": ["GET"], "handler": "metadata" },
+    { "path": "/api/plugins/canvas", "methods": ["GET"], "handler": "pluginsList" },
+    { "path": "/api/plugins/canvas/:id", "methods": ["GET"], "handler": "pluginsGet" }
+  ]
+}
