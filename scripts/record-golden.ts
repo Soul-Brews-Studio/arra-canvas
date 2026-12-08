@@ -1,13 +1,14 @@
 // Record the golden answers from core: bun scripts/record-golden.ts [path-to-arra-oracle-v3]
 // Calls core's own route handlers (src/routes/canvas, src/routes/plugins/canvas-*) in process: no server, and the
 // metadata route reads a throwaway database in a temp dir (never the live one). Writes tests/golden/answers.json: url -> { status, type, body }.
-// The goldens in this repo were recorded from arra-oracle-v3 at a43b2549. Re-record only when core's answers change on purpose.
+// The goldens in this repo were recorded from arra-oracle-v3 at a43b2549 and re-checked at 12c57cf4, the last commit that
+// still carried core's canvas routes (core dropped them after). Re-recording needs a checkout at or before that commit.
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CLI_ARGS, GOLDEN_URLS } from '../tests/urls.ts';
 
-const core = process.argv[2] ?? process.env.ARRA_CORE ?? '/opt/tmp/arra-3110/wt-canvas';
+const core = process.argv[2] ?? process.env.ARRA_CORE ?? join(import.meta.dir, '../../arra-oracle-v3');
 const tmp = mkdtempSync(join(tmpdir(), 'arra-canvas-golden-'));
 process.env.ORACLE_DATA_DIR = tmp;
 process.env.ORACLE_DB_PATH = join(tmp, 'oracle.db');

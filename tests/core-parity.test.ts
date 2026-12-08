@@ -1,7 +1,8 @@
 // Live parity: the same URL asked of core's own route handlers and of this plugin, bytes compared. It keeps the
 // goldens honest (they cannot go stale unseen) and covers the database-backed /api/plugins?kind=canvas answer, which
 // core fills from the plugin_metadata table and the plugin computes. Skipped when no core checkout is found:
-// ARRA_CORE=<arra-oracle-v3 checkout> (default: the worktree the goldens were recorded in).
+// ARRA_CORE=<arra-oracle-v3 checkout> (default: the sibling folder). Core dropped its canvas routes after 12c57cf4, so
+// this only runs against a checkout at or before that commit; on current core it skips and tests/golden is the record.
 import { describe, expect, test } from 'bun:test';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,7 +11,7 @@ import { metadata } from '../index.ts';
 import { get } from './helpers.ts';
 import { GOLDEN_URLS } from './urls.ts';
 
-const core = process.env.ARRA_CORE ?? '/opt/tmp/arra-3110/wt-canvas';
+const core = process.env.ARRA_CORE ?? join(import.meta.dir, '../../arra-oracle-v3');
 const has = existsSync(join(core, 'src/routes/canvas/routes.gen.ts')) && existsSync(join(core, 'node_modules/elysia'));
 const run = has ? describe : describe.skip;
 

@@ -8,7 +8,7 @@ import { FakeEl, fakeDocument } from './fake.ts';
 import { mountCanvas } from '../canvas.mjs';
 import { PILLS, SCENES } from '../cv-core.mjs';
 
-const core = process.env.ARRA_CORE ?? '/opt/tmp/arra-3110/wt-canvas';
+const core = process.env.ARRA_CORE ?? join(import.meta.dir, '../../arra-oracle-v3');
 const entry = join(core, 'node_modules/three/build/three.module.js');
 const run = existsSync(entry) ? describe : describe.skip;
 

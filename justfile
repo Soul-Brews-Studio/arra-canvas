@@ -15,8 +15,8 @@ check:
 test:
     bun test --isolate tests/
 
-# re-record tests/golden/answers.json from core (only when core's answers change on purpose)
-golden core="/opt/tmp/arra-3110/wt-canvas":
+# re-record tests/golden/answers.json from a core checkout at or before 12c57cf4 (core dropped its canvas routes after)
+golden core="../arra-oracle-v3":
     bun scripts/record-golden.ts {{core}}
 
 # copy this checkout into arra's plugin folder (a no-op when it already is that folder)

@@ -15,7 +15,7 @@ const SHA: Record<string, string> = {
   wave: '42f46f8a78291f6b294744e9a2016886e3bf590dbac28b89541b042cfb618e7b',
 };
 const sha = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
-const core = process.env.ARRA_CORE ?? '/opt/tmp/arra-3110/wt-canvas';
+const core = process.env.ARRA_CORE ?? join(import.meta.dir, '../../arra-oracle-v3');
 
 describe('scene files', () => {
   for (const [name, hash] of Object.entries(SHA)) {
