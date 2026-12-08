@@ -29,7 +29,7 @@ export class FakeEl {
   constructor(public tag: string, public ownerDocument: any) {}
   setAttribute(k: string, v: string) { this.attrs[k] = v; }
   addEventListener(type: string, fn: () => void) { (this.listeners[type] ??= []).push(fn); }
-  append(...kids: unknown[]) { for (const k of kids) { if (k instanceof FakeEl) { k.parent = this; this.children.push(k); } } }
+  append(...kids: unknown[]) { for (const k of kids) { if (k instanceof FakeEl) { k.parent = this; this.children.push(k); } else if (typeof k === 'string') this.textContent += k; } }
   remove() { if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this); this.parent = null; }
   click() { for (const fn of this.listeners.click ?? []) fn(); }
   find(pred: (e: FakeEl) => boolean): FakeEl[] { return [...(pred(this) ? [this] : []), ...this.children.flatMap((c) => c.find(pred))]; }

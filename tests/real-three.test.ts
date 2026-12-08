@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { FakeEl, fakeDocument } from './fake.ts';
 import { mountCanvas } from '../canvas.mjs';
-import { SCENES } from '../cv-core.mjs';
+import { PILLS, SCENES } from '../cv-core.mjs';
 
 const core = process.env.ARRA_CORE ?? '/opt/tmp/arra-3110/wt-canvas';
 const entry = join(core, 'node_modules/three/build/three.module.js');
@@ -28,7 +28,7 @@ run('with the real three.js', () => {
       expect(scene.background.getHex()).toBe(0x000000);
       const seen: string[] = [];
       for (const name of SCENES) {
-        el.find((e) => e.tag === 'button')[SCENES.indexOf(name)]!.click();
+        el.find((e) => e.tag === 'button')[PILLS.indexOf(name)]!.click();
         for (let i = 0; i < 10 && el.find((e) => e.className === 'cv-label')[0]!.textContent !== `plugin: ${name}`; i++) await new Promise((r) => setTimeout(r, 5));
         expect(el.find((e) => e.className === 'cv-label')[0]!.textContent).toBe(`plugin: ${name}`);
         expect(scene.children.length).toBeGreaterThan(0);

@@ -1,11 +1,18 @@
 // cv-core.mjs: the decisions of core's Canvas.tsx, as functions.
 import { describe, expect, test } from 'bun:test';
-import { DEFAULT_SCENE, MOVED, SCENES, labelOf, loadError, sceneFromSearch, sceneUrl, searchWith } from '../cv-core.mjs';
+import { DEFAULT_SCENE, MOVED, PILLS, SCENES, movedHref, labelOf, loadError, sceneFromSearch, sceneUrl, searchWith } from '../cv-core.mjs';
 
 describe('which scene', () => {
   test('five scenes, in core\'s pill order (graph3d and map3d belong to the views plugin)', () => {
     expect(SCENES).toEqual(['cube', 'galaxy', 'solar', 'torus', 'wave']);
     expect(DEFAULT_SCENE).toBe('cube');
+  });
+  test('seven pills in core\'s order (core\'s Canvas.tsx PLUGINS); the two moved ones are links', () => {
+    expect(PILLS).toEqual(['cube', 'galaxy', 'torus', 'graph3d', 'solar', 'wave', 'map3d']);
+    expect(PILLS.filter((n) => !SCENES.includes(n))).toEqual(Object.keys(MOVED));
+    expect(movedHref('map3d', '/canvas')).toBe('/map?view=map3d');
+    expect(movedHref('graph3d', '/base/canvas/')).toBe('/base/map?view=graph3d');
+    expect(movedHref('cube', '/canvas')).toBeNull();
   });
   test('?plugin= picks the scene; none means cube; the name is returned as given (core tried to load it as is)', () => {
     expect(sceneFromSearch('')).toBe('cube');

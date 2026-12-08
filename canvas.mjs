@@ -4,7 +4,7 @@
 // owns the canvas, the camera and the render loop; this module draws the pills and swaps the scene in place.
 // The scenes are siblings (cube.mjs, galaxy.mjs, solar.mjs, torus.mjs, wave.mjs), named in plugin.json. Server side: index.ts.
 import { CSS } from './cv-css.mjs';
-import { SCENES, labelOf, loadError, sceneFromSearch, searchWith, sceneUrl } from './cv-core.mjs';
+import { PILLS, labelOf, loadError, movedHref, sceneFromSearch, searchWith, sceneUrl } from './cv-core.mjs';
 
 export function mountCanvas(ctx) {
   const doc = ctx.el.ownerDocument ?? document;
@@ -23,7 +23,8 @@ export function mountCanvas(ctx) {
   ctx.scene.background = new ctx.THREE.Color(0x000000);   // core's page painted its scene black
 
   const label = el('span', { class: 'cv-label', 'aria-live': 'polite' });
-  const pills = SCENES.map((n) => el('button', { type: 'button', role: 'tab', onclick: () => select(n) }, n));
+  // graph3d and map3d are pills too, as in core's page: they open the Memory page that owns those scenes
+  const pills = PILLS.map((n) => el('button', { type: 'button', role: 'tab', onclick: () => (movedHref(n, location.pathname) ? location.assign(movedHref(n, location.pathname)) : select(n)) }, n));
   const slot = ctx.host?.controls ?? null;
   const bar = el('div', { class: `cv cv-bar${slot ? '' : ' float'}` }, el('style', {}, CSS), el('div', { class: 'cv-pills', role: 'tablist', 'aria-label': 'Plugin' }, ...pills), label);
   const error = el('div', { class: 'cv cv-error', role: 'alert', hidden: '' });
@@ -31,7 +32,7 @@ export function mountCanvas(ctx) {
   ctx.el.append(error);
   ctx.host?.title?.({ title: 'Canvas', meta: 'Three.js host for visual plugins' });
 
-  const paint = () => pills.forEach((p, i) => p.setAttribute('aria-selected', String(SCENES[i] === name)));
+  const paint = () => pills.forEach((p, i) => p.setAttribute('aria-selected', String(PILLS[i] === name)));
   const stop = () => { try { instance.dispose?.(); } catch (e) { console.error('plugin dispose failed:', e); } instance = {}; };
 
   async function load() {

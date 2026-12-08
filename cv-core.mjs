@@ -5,8 +5,13 @@
 /** The five scenes this plugin carries, in the order of the pills. graph3d and map3d (two more pills in core's page) are the map views'. */
 export const SCENES = ['cube', 'galaxy', 'solar', 'torus', 'wave'];
 export const DEFAULT_SCENE = 'cube';
-/** Names core's page used to list that now live in the Memory page (the views plugin): shown a pointer, not loaded. */
+/** Names core's page lists that live in the Memory page (the map views, #3144): a pill that opens the page, never loaded here. */
 export const MOVED = { graph3d: '/map?view=graph3d', map3d: '/map?view=map3d' };
+/** The seven pills in core's order (core's Canvas.tsx PLUGINS): the five scenes and the two that open /map?view=. */
+export const PILLS = ['cube', 'galaxy', 'torus', 'graph3d', 'solar', 'wave', 'map3d'];
+
+/** Where a moved pill goes: the Memory page beside this page (keeps a base path: /base/canvas -> /base/map?view=...). */
+export const movedHref = (name, pathname) => (MOVED[name] ? `${String(pathname ?? '/').replace(/canvas\/?$/, '')}${MOVED[name].slice(1)}` : null);
 
 /** ?plugin=<name> of a search string; a missing one is the default scene. The name is returned as given. */
 export const sceneFromSearch = (search) => new URLSearchParams(search ?? '').get('plugin') ?? DEFAULT_SCENE;
