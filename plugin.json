@@ -4,6 +4,8 @@
   "description": "Memory > Canvas: five procedural Three.js scenes (cube, galaxy, solar, torus, wave) on one page, and the canvas registry API that lists them.",
   "entry": "./index.ts",
   "tier": "standard",
+  "sdk": "^0.2.0",
+  "host": { "needs": [] },
   "pages": [
     { "path": "/canvas", "mjs": "canvas.mjs" },
     { "path": "/canvas?plugin=cube", "mjs": "cube.mjs" },

@@ -14,6 +14,11 @@ describe('plugin.json against index.ts', () => {
     expect(manifest.description).not.toMatch(/saved/i);   // nothing saves a canvas: core's catalog description was wrong
   });
 
+  test('the SDK block: sdk ^0.2.0 and host.needs empty (the registry is pure data: no db, tenant, token guard or HTTP hop)', () => {
+    expect(manifest.sdk).toBe('^0.2.0');
+    expect(manifest.host).toEqual({ needs: [] });
+  });
+
   test('every handler named by an apiRoute or a CLI command is an exported function; the default export answers ok', () => {
     const handlers = [...manifest.apiRoutes.map((r: any) => r.handler), ...manifest.cliSubcommands.map((c: any) => c.handler)];
     expect(handlers.length).toBe(7);
