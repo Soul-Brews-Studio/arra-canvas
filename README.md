@@ -57,3 +57,5 @@ just golden     # re-record tests/golden from a core checkout (only when core's 
 ```
 
 `tests/core-parity.test.ts` also asks core's own route handlers (set `ARRA_CORE=<arra-oracle-v3 checkout>`); it skips when there is none.
+
+Versioning: CalVer `yy.m.d-alpha.HMM`, `just calver` to bump.
